@@ -1,0 +1,42 @@
+{
+  "captured_at": "2026-12-03T10:29:36.896052+00:00",
+  "source": "Actual Serein UI in browser with 360x640 CSS viewport requested, using local application and published seed content. Capture service can reduce image dimensions.",
+  "kind": "mobile-browser-ui-captures",
+  "android_device_capture": false,
+  "ai_generated_interface": false,
+  "locale": "en-US",
+  "files": [
+    {
+      "file": "en-US/01-home.jpg",
+      "width": 345,
+      "height": 613,
+      "bytes": 20657,
+      "sha256": "ce11f3e1a7f79ff13952f2cb8954152e8da47d8a8ee9509df25a5916ceb86d17",
+      "alt": "Serein home screen with a daily pause and meditation shortcut"
+    },
+    {
+      "file": "en-US/02-guided-breathing.jpg",
+      "width": 360,
+      "height": 640,
+      "bytes": 26864,
+      "sha256": "487790bdd9d18bcb9b0b5853e8bd6bd1e0c23b1637a45d292899ffc3a701aa5d",
+      "alt": "Guided breathing with Lumi, step instructions and playback controls"
+    },
+    {
+      "file": "en-US/03-stories.jpg",
+      "width": 345,
+      "height": 613,
+      "bytes": 22655,
+      "sha256": "456abd1faae02b0c963c3753d06b2d062f3bf002693267f177ea3f8c5ec5aae5",
+      "alt": "Guided stories with ocean and rain backgrounds"
+    },
+    {
+      "file": "en-US/04-soundscapes.jpg",
+      "width": 345,
+      "height": 613,
+      "bytes": 18885,
+      "sha256": "fa3459c070fa8bb941327cb034e73589bc00517837e7767f3b5bface876426c5",
+      "alt": "Soundscape selection with ocean, rain and independent volume controls"
+    }
+  ]
+}

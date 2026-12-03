@@ -5,6 +5,7 @@
 !requirements.txt
 !app.py
 !seo.py
+!growth.py
 !templates/
 !templates/**
 !natural_voice.py

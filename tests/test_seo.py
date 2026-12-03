@@ -77,7 +77,7 @@ sitemap=client.get('/sitemap.xml')
 assert sitemap.content_type.startswith('application/xml')
 tree=ElementTree.fromstring(sitemap.data)
 locations=[node.text for node in tree.findall('{*}url/{*}loc')]
-assert len(locations)==len(set(locations))==85
+assert len(locations)==len(set(locations))==115
 assert all(client.get(url.removeprefix(base)).status_code==200 for url in locations)
 assert client.get('/api/sessions').headers['X-Robots-Tag']=='noindex'
 assert client.get('/fr/meditations/missing/').status_code==404
@@ -94,7 +94,7 @@ with conn() as db:db.execute("UPDATE translations SET title=? WHERE lang='fr' AN
 response=client.get('/fr/meditations/soltar/')
 assert '<script>alert(1)</script>' not in response.text
 Page(response.text)
-print('85 localized pages, metadata, schema, publication filtering and safe HTML verified.')
+print('115 localized pages, metadata, schema, publication filtering and safe HTML verified.')
 '''
             result = subprocess.run([sys.executable, '-c', code], cwd=ROOT, env=env,
                                     capture_output=True, text=True, timeout=30)

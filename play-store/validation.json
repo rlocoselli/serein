@@ -1,254 +1,154 @@
 {
-  "reviewed_on": "2026-11-17",
-  "graphics": [
-    {
-      "file": "graphics/feature-en-US-1024x500.png",
-      "size": [
-        1024,
-        500
-      ],
-      "mode": "RGB",
-      "bytes": 55345
-    },
-    {
-      "file": "graphics/feature-fr-FR-1024x500.png",
-      "size": [
-        1024,
-        500
-      ],
-      "mode": "RGB",
-      "bytes": 54357
-    },
-    {
-      "file": "graphics/feature-pt-BR-1024x500.png",
-      "size": [
-        1024,
-        500
-      ],
-      "mode": "RGB",
-      "bytes": 55623
-    },
-    {
-      "file": "graphics/feature-es-ES-1024x500.png",
-      "size": [
-        1024,
-        500
-      ],
-      "mode": "RGB",
-      "bytes": 55113
-    },
-    {
-      "file": "graphics/icon-512.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
+  "prepared": "2026-11-25",
+  "version": "1.3.0",
+  "target_sdk": 36,
+  "android_device_screenshots_captured": false,
+  "play_console_submission": false,
+  "live_advertising_configured": false,
+  "checks": {
+    "graphics/icon-512.png": {
+      "width": 512,
+      "height": 512,
       "bytes": 46459
     },
-    {
-      "file": "graphics/feature-it-IT-1024x500.png",
-      "size": [
-        1024,
-        500
-      ],
-      "mode": "RGB",
+    "graphics/feature-en-US-1024x500.png": {
+      "width": 1024,
+      "height": 500,
+      "bytes": 55345
+    },
+    "graphics/feature-es-ES-1024x500.png": {
+      "width": 1024,
+      "height": 500,
+      "bytes": 55113
+    },
+    "graphics/feature-fr-FR-1024x500.png": {
+      "width": 1024,
+      "height": 500,
+      "bytes": 54357
+    },
+    "graphics/feature-it-IT-1024x500.png": {
+      "width": 1024,
+      "height": 500,
       "bytes": 54859
+    },
+    "graphics/feature-pt-BR-1024x500.png": {
+      "width": 1024,
+      "height": 500,
+      "bytes": 55623
+    },
+    "social/en-US-breathing-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 119552
+    },
+    "social/en-US-focus-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 114864
+    },
+    "social/en-US-sleep-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 121065
+    },
+    "social/en-US-stories-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 117596
+    },
+    "social/es-ES-breathing-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 111286
+    },
+    "social/es-ES-focus-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 112533
+    },
+    "social/es-ES-sleep-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 118814
+    },
+    "social/es-ES-stories-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 119023
+    },
+    "social/fr-FR-breathing-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 118412
+    },
+    "social/fr-FR-focus-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 118973
+    },
+    "social/fr-FR-sleep-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 118171
+    },
+    "social/fr-FR-stories-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 120429
+    },
+    "social/it-IT-breathing-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 113657
+    },
+    "social/it-IT-focus-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 114490
+    },
+    "social/it-IT-sleep-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 114316
+    },
+    "social/it-IT-stories-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 119420
+    },
+    "social/pt-BR-breathing-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 113917
+    },
+    "social/pt-BR-focus-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 115439
+    },
+    "social/pt-BR-sleep-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 119373
+    },
+    "social/pt-BR-stories-1080x1350.png": {
+      "width": 1080,
+      "height": 1350,
+      "bytes": 120232
     }
+  },
+  "store_locales": [
+    "pt-BR",
+    "en-US",
+    "fr-FR",
+    "it-IT",
+    "es-ES"
   ],
-  "listings": [
-    {
-      "locale": "pt-BR",
-      "title": 29,
-      "short_description": 70,
-      "full_description": 1976
-    },
-    {
-      "locale": "en-US",
-      "title": 30,
-      "short_description": 71,
-      "full_description": 1804
-    },
-    {
-      "locale": "fr-FR",
-      "title": 29,
-      "short_description": 76,
-      "full_description": 2041
-    },
-    {
-      "locale": "it-IT",
-      "title": 28,
-      "short_description": 69,
-      "full_description": 1920
-    },
-    {
-      "locale": "es-ES",
-      "title": 30,
-      "short_description": 71,
-      "full_description": 1964
-    }
-  ],
-  "previews": [
-    {
-      "file": "previews/en-US/01-home.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/en-US/02-guided-practice.jpg",
-      "size": [
-        432,
-        768
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/en-US/03-stories.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/en-US/04-sounds.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/es-ES/01-home.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/es-ES/02-guided-practice.jpg",
-      "size": [
-        432,
-        768
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/es-ES/03-stories.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/es-ES/04-sounds.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/fr-FR/01-home.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/fr-FR/02-guided-practice.jpg",
-      "size": [
-        432,
-        768
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/fr-FR/03-stories.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/fr-FR/04-sounds.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/it-IT/01-home.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/it-IT/02-guided-practice.jpg",
-      "size": [
-        432,
-        768
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/it-IT/03-stories.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/it-IT/04-sounds.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/pt-BR/01-home.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/pt-BR/02-guided-practice.jpg",
-      "size": [
-        432,
-        768
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/pt-BR/03-stories.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    },
-    {
-      "file": "previews/pt-BR/04-sounds.jpg",
-      "size": [
-        417,
-        741
-      ],
-      "origin": "browser capture of shared HTML, not Android device capture"
-    }
-  ],
-  "status": "store materials prepared; release and device screenshots pending"
+  "social_cards": 20,
+  "web_pages": 115,
+  "python_tests_passed": 26,
+  "javascript_tests_passed": 22,
+  "android_runtime_tested": false,
+  "ad_id_permission_removed": true,
+  "ad_services_permissions_removed": true
 }

@@ -1,0 +1,7 @@
+<!doctype html><html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">{{ seo_head|safe }}<link rel="icon" href="/assets/lumi.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head>
+<body class="meditation-page"><header class="meditation-header"><a class="brand" href="{{ home }}">✳ serein.</a>{{ languages|safe }}</header>
+<main class="meditation-detail"><article><div class="meditation-intro"><div><h1>{{ title }}</h1><p class="meditation-subtitle">{{ description }}</p></div><img src="/assets/lumi.svg" width="150" height="150" alt="Lumi"></div>
+<p class="collection-intro">{{ intro }}</p>
+{% if android %}<section class="android-offer"><h2>{{ android_copy.android }}</h2><p>{{ android_copy.androidText }}</p>{% if store_url %}<a class="primary" href="{{ store_url }}" data-android-link>Google Play</a>{% else %}<p>{{ store_pending }}</p>{% endif %}<a class="secondary" href="{{ home }}">{{ start }}</a></section>{% endif %}
+<section class="seo-directory"><ul>{% for item in items %}<li><a href="/{{ lang }}/meditations/{{ item.slug }}/">{{ item.title }}</a><span>{{ item.duration }} min · {{ item.subtitle }}</span></li>{% endfor %}</ul></section>
+<nav class="topic-links">{% for key,entry in topics.items() %}<a href="/{{ lang }}/practices/{{ key }}/">{{ entry[0] }}</a>{% endfor %}</nav></article><footer><span>✳ serein.</span><span>{{ footer }}</span></footer></main></body></html>

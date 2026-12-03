@@ -8,11 +8,13 @@ import android.webkit.*;
 import android.net.Uri;
 import android.speech.tts.*;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.content.Intent;
 import java.io.*;
 import java.util.*;
 import org.json.*;
 
-/** Bundled HTML at a virtual HTTPS origin. No INTERNET permission or remote server. */
+/** Bundled HTML at a virtual HTTPS origin; network advertising is native only. */
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
@@ -22,6 +24,7 @@ public final class MainActivity extends Activity {
     private volatile boolean foreground = true;
     private AudioManager audio;
     private AudioFocusRequest focus;
+    private AdsController ads;
     private long lastPulse = 0;
     private volatile String chosenVoiceId="";
     private volatile float calmRate=.74f,calmPitch=.97f,calmVolume=.95f;
@@ -59,12 +62,23 @@ public final class MainActivity extends Activity {
             }
         });
         // Apply actual system-bar insets, including Android 15 edge-to-edge enforcement.
-        web.setOnApplyWindowInsetsListener((view, insets) -> {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout adContainer = new LinearLayout(this);
+        adContainer.setOrientation(LinearLayout.VERTICAL);
+        adContainer.setGravity(android.view.Gravity.CENTER);
+        int adSpacing = (int)(8 * getResources().getDisplayMetrics().density);
+        adContainer.setPadding(0, adSpacing, 0, adSpacing);
+        layout.addView(adContainer, new LinearLayout.LayoutParams(-1, -2));
+        ads = new AdsController(this, adContainer);
+        layout.setOnApplyWindowInsetsListener((view, insets) -> {
             view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(), insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
             return insets.consumeSystemWindowInsets();
         });
-        setContentView(web);
+        setContentView(layout);
         web.loadUrl("https://" + HOST + "/index.html");
+        ads.start();
     }
     private WebResourceResponse localResponse(WebResourceRequest req) {
         Uri uri = req.getUrl();
@@ -93,6 +107,7 @@ public final class MainActivity extends Activity {
         if(path.endsWith(".css")) return "text/css";
         if(path.endsWith(".json")) return "application/json";
         if(path.endsWith(".svg")) return "image/svg+xml";
+        if(path.endsWith(".png")) return "image/png";
         if(path.endsWith(".wav")) return "audio/wav";
         if(path.endsWith(".mp3")) return "audio/mpeg";
         if(path.endsWith(".ogg")) return "audio/ogg";
@@ -111,6 +126,18 @@ public final class MainActivity extends Activity {
         if(web!=null) runOnUiThread(()->web.evaluateJavascript("window.sereinPause && window.sereinPause()",null));
     }
     public final class LocalBridge {
+        @JavascriptInterface public void setSessionActive(boolean active) { runOnUiThread(() -> ads.sessionActive(active)); }
+        @JavascriptInterface public void openPrivacyOptions() { runOnUiThread(() -> ads.privacyOptions()); }
+        @JavascriptInterface public boolean hasPrivacyOptions() { return ads.hasPrivacyOptions(); }
+        @JavascriptInterface public void shareSession(String lang, String slug) {
+            if (!validLanguage(lang) || slug == null || !slug.matches("[a-z0-9-]{1,100}")) return;
+            runOnUiThread(() -> {
+                Intent share = new Intent(Intent.ACTION_SEND);
+                share.setType("text/plain");
+                share.putExtra(Intent.EXTRA_TEXT, "https://serein.audeladedonnees.fr/" + lang + "/meditations/" + slug + "/?utm_source=serein&utm_medium=share");
+                startActivity(Intent.createChooser(share, getString(R.string.share_meditation)));
+            });
+        }
         @JavascriptInterface public boolean hasVibrator() { return vibrator!=null && vibrator.hasVibrator(); }
         @JavascriptInterface public void pulse() {
             if(!foreground || !hasVibrator())return;
@@ -153,8 +180,8 @@ public final class MainActivity extends Activity {
         Collections.sort(result,(a,b)->a.getQuality()!=b.getQuality()?Integer.compare(b.getQuality(),a.getQuality()):a.getName().compareTo(b.getName()));return result;
     }
     private void speechEvent(String id,String event){runOnUiThread(()->{if(web!=null && foreground)web.evaluateJavascript("window.sereinSpeechEvent && window.sereinSpeechEvent("+JSONObject.quote(id)+","+JSONObject.quote(event)+")",null);});}
-    @Override protected void onPause() { foreground=false;pausePlayback();audio.abandonAudioFocusRequest(focus);super.onPause(); }
-    @Override protected void onResume() { super.onResume();foreground=true; }
-    @Override protected void onDestroy() { if(tts!=null){tts.stop();tts.shutdown();}if(vibrator!=null)vibrator.cancel();if(web!=null){web.removeJavascriptInterface("SereinNative");web.destroy();}super.onDestroy(); }
+    @Override protected void onPause() { foreground=false;pausePlayback();audio.abandonAudioFocusRequest(focus);if(ads!=null)ads.pause();super.onPause(); }
+    @Override protected void onResume() { super.onResume();foreground=true;if(ads!=null)ads.resume(); }
+    @Override protected void onDestroy() { if(ads!=null)ads.destroy();if(tts!=null){tts.stop();tts.shutdown();}if(vibrator!=null)vibrator.cancel();if(web!=null){web.removeJavascriptInterface("SereinNative");web.destroy();}super.onDestroy(); }
     @Override public void onBackPressed() { web.evaluateJavascript("window.sereinBack ? window.sereinBack() : false", result -> { if(!"true".equals(result))finish(); }); }
 }

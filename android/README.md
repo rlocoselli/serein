@@ -1,46 +1,39 @@
-# Serein Android — HTML empacotado, sem servidor
+# Serein Android 1.3.0 — HTML incluído no aplicativo
 
-Abra esta pasta no Android Studio. Requisitos: JDK 17, Android SDK 35 e Build Tools 35.0.0. O Gradle Wrapper 8.9 está incluído; a primeira sincronização do ambiente de desenvolvimento pode baixar as dependências de compilação. O aplicativo instalado não precisa de rede.
+Abra esta pasta no Android Studio. Requisitos: JDK 17, Android SDK 36 e Gradle 8.13 (wrapper com SHA256 incluído), plugin Android 8.13.2. O catálogo de 16 sessões nos cinco idiomas, 365 MP3 Kokoro, vídeos e sons permanece em `app/src/main/assets/web`.
 
-O APK usa exatamente o HTML/CSS/JS de `../static`, copiado em `app/src/main/assets/web`. As leituras de `/api/sessions` e `/api/music` são interceptadas dentro do WebView e resolvidas a partir do catálogo JSON local. O domínio `appassets.androidplatform.net` é apenas uma origem virtual interceptada localmente; não é um site hospedado. O Manifest não declara INTERNET. A navegação externa é bloqueada.
+O WebView usa a origem virtual `appassets.androidplatform.net`; os pedidos são interceptados e resolvidos localmente, inclusive `/api/sessions` e `/api/music`. Navegação externa e requisições remotas do WebView continuam bloqueadas. Não é um encapsulamento da URL pública. O motor Kokoro e o banco SQLite não entram no aplicativo.
 
-Para atualizar os conteúdos publicados do banco local e recompilar:
+## Compilar
 
-```bash
-cd ..
-python3 scripts/export_android_assets.py
-cd android
-./gradlew assembleDebug
-```
-
-Também existe compilação direta com as ferramentas do SDK, usada para gerar o APK entregue:
+Na raiz do repositório, com as dependências Flask instaladas:
 
 ```bash
 python3 scripts/build_apk.py
+python3 scripts/build_apk.py --bundle
 ```
 
-Saída: `../dist/serein-variety-debug.apk`. É uma versão de desenvolvimento assinada com chave debug. Para distribuição em loja, configure uma chave de release própria. A chave usada nesta máquina fica em `../.local-signing/serein-debug.jks`, fora do projeto. Preserve sua chave se quiser instalar futuras atualizações sobre esta versão; o Gradle pode usar outra chave debug.
+Os scripts exportam o conteúdo do banco selecionado por `SEREIN_DB`, depois compilam o projeto Gradle real. Saídas: `dist/serein-1.3.0-debug.apk` e `dist/serein-1.3.0-release.aab`. A chave debug persistida em `.local-signing/serein-debug.jks` é reutilizada e fica fora do Git. Em uma cópia limpa aberta no Android Studio, o Gradle usa a chave debug padrão se essa chave persistida não existir. Sem chave de upload configurada, o AAB é **sem assinatura e não pode ser enviado à loja**.
 
-A narração prioriza ficheiros de áudio incluídos no APK. A opção facultativa Voz do aparelho usa apenas vozes Android instaladas que não exigem rede. Se não houver gravação nem voz instalada, os textos continuam disponíveis. O aplicativo instalado não envia texto a serviços TTS na nuvem; a geração Kokoro descrita abaixo acontece no servidor, antes de exportar os conteúdos.
+Alternativa no Android Studio: exportar os assets com `python3 scripts/export_android_assets.py`, sincronizar Gradle, executar `assembleDebug` ou `bundleRelease`.
 
-As vibrações estão desativadas inicialmente. Quando habilitadas pelo usuário, emitem pulsos curtos na sessão e cessam ao pausar, concluir ou sair de primeiro plano. Não oferecem estimulação médica do nervo vago. Respeite as preferências e o conforto do usuário; suporte e intensidade dependem do aparelho.
+## Publicidade nativa e consentimento
 
-O admin permanece no servidor Flask local. Para atualizar o catálogo do APK, edite ou envie mídias no admin e execute a exportação e a compilação novamente. O APK não contém credenciais de administração nem banco SQLite. As histórias são adaptações originais de visualização guiada e não protocolos clínicos de sofrologia.
+A permissão INTERNET agora existe para AdMob/UMP nativos; o conteúdo local continua disponível sem rede. Há também ACCESS_NETWORK_STATE e VIBRATE. As bibliotecas Google podem acrescentar permissões normais de execução, como WAKE_LOCK e FOREGROUND_SERVICE; o relatório do Manifest mesclado deve ser conferido no release. As permissões AD_ID e Privacy Sandbox Ad Services são removidas do Manifest mesclado. O SDK ainda pode tratar outros identificadores e dados de rede quando ativado; revisar a declaração de dados do binário final.
 
-Verificado: compilação Java/DEX e recursos Android, assinatura APK v2/v3, Manifest com apenas VIBRATE, catálogos e arquivos empacotados, API e reprodução do fundo sonoro no navegador. Sem emulador instalado: reprodução, voz, splash e vibração nativos ainda precisam de teste em aparelho Android real.
+`debug` usa apenas o app e o banner de demonstração oficiais do Google. Não representa monetização e não deve ser publicado. `release` mantém os anúncios desativados enquanto faltarem IDs reais. Para habilitar, definir no ambiente de compilação ou como propriedades Gradle:
 
-## Catálogo ampliado — versão 1.1.0 (2)
+- `SEREIN_ADMOB_APP_ID`: ID do aplicativo AdMob, com `~`.
+- `SEREIN_ADMOB_BANNER_ID`: ID do bloco banner, com `/`.
 
-São 16 sessões nos cinco idiomas, incluindo 11 práticas estruturadas. As oito adições oferecem manhã, trabalho, escuta, varredura corporal, autocompaixão, emoções, descanso noturno e caminhada consciente. Busca ignora acentos e combina categoria com duração.
+Configurar as mensagens de privacidade no AdMob antes do release. O release consulta UMP em cada início e só inicializa anúncios quando `canRequestAds()` permite. O debug usa anúncios de teste, sem depender de uma mensagem de conta inexistente. A entrada de opções de privacidade aparece quando UMP a exige. Não há intersticiais nem anúncios recompensados; o SDK Google é configurado sem som: o banner fica fora do leitor e é destruído ao abrir uma meditação, evitando renovação durante a prática.
 
-A chave debug temporária da versão antiga não estava mais disponível. Esta compilação recebeu uma nova assinatura de teste, guardada em `.local-signing/` e excluída do controle de versão e dos ZIPs. Se o APK antigo estiver instalado com assinatura diferente, o Android recusará a atualização direta. Desinstalar a versão anterior apaga as preferências e o contador locais; faça isso somente se quiser substituir essa instalação de teste. A versão anterior do APK permanece em `dist/serein-debug.apk`.
+## Assinatura de upload
 
-## Voz e sons — versão 1.2.0 (3)
+Para gerar um AAB assinado com uma chave própria, fornecer por ambiente protegido: `SEREIN_UPLOAD_KEYSTORE` (caminho absoluto), `SEREIN_UPLOAD_STORE_PASSWORD`, `SEREIN_UPLOAD_KEY_ALIAS`, `SEREIN_UPLOAD_KEY_PASSWORD`. Não reutilizar a chave debug como chave de lançamento e não incluir senhas em comandos de shell, Git, ZIP ou materiais da loja.
 
-O APK mais recente é `dist/serein-calm-audio-debug.apk` (caminho relativo à raiz do repositório), com dez sons estéreo e preferências de voz. A versão usa a mesma chave debug persistida da versão 1.1.0. O bridge só lista vozes offline do idioma escolhido e permite configurar velocidade, tom e volume. Cada frase tem um identificador; callbacks de falas canceladas não iniciam a frase seguinte.
+## Privacidade e validação
 
-Validações desta versão: testes do sequenciador e do catálogo, integridade/RMS/picos/junção dos dez loops, compilação Java/DEX, assinatura APK e controles/reprodução de fundo no navegador. A escolha e a naturalidade das vozes nativas precisam ser verificadas em aparelho com vozes offline instaladas; não houve teste auditivo de TTS Android neste ambiente.
+A política nos cinco idiomas fica em `/privacy.html` dentro do app e, após deploy, em `https://serein.audeladedonnees.fr/privacy/`. O Android não envia os contadores de uso web nem textos das meditações para analytics. O compartilhamento abre a folha nativa somente após o usuário tocar no botão.
 
-## Narração natural pré-gravada
-
-O leitor prioriza os ficheiros de narração, sem fallback automático para TTS. As 16 sessões iniciais incluem MP3 Kokoro nos cinco idiomas. Para conteúdos personalizados, gere e ative cada idioma no admin Flask, ou envie uma narração própria, antes de exportar os assets. `scripts/export_android_assets.py` copia os MP3 iniciais e os WAV publicados de cada etapa do protocolo para o APK. A geração Kokoro acontece localmente no servidor, sem conta ou chave API; o aplicativo continua sem permissão de internet e não inclui o motor nem os modelos. A voz do aparelho permanece uma opção explícita. Consulte a configuração em [../README.md](../README.md#narração-natural-gratuita-com-kokoro).
+Ainda testar em aparelho Android: áudio nos cinco idiomas, retomada e pausa, Voltar, splash, rotação, vibração, modo avião, anúncios de teste e opções de privacidade com uma conta UMP configurada. Não há emulador instalado neste ambiente. Capturas web ou peças promocionais não substituem screenshots Android para o Google Play.

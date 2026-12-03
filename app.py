@@ -217,4 +217,6 @@ seed_stories()
 setup_natural_voice(app,conn,UPLOADS,admin_required,csrf_required)
 from seo import setup_seo
 setup_seo(app,conn)
+from growth import setup_growth
+setup_growth(app,conn,admin_required)
 if __name__=='__main__':app.run(host='127.0.0.1',port=int(os.getenv('PORT',5000)),debug=False)

@@ -45,6 +45,14 @@ O domínio canônico é `https://serein.audeladedonnees.fr`. Para outra instala�
 
 Ao alterar os dicionários da interface, execute `node scripts/build_seo_copy.cjs` para atualizar as traduções usadas no HTML do servidor. A navegação offline Android continua local, sem redirecionamentos para o site.
 
+### Aquisição e publicidade — versão 1.3.0
+
+O catálogo inicial tem 115 URLs no sitemap, incluindo 25 coleções por tema e cinco apresentações Android. Há compartilhamento de sessões e contagens agregadas dos últimos 30 dias no admin, com retenção de 90 dias e sem IDs de visitante; não são visitantes únicos. `SEREIN_AGGREGATE_METRICS=0` desativa esses contadores. A política fica em `/privacy/` e no Android como arquivo local.
+
+Os anúncios web permanecem desativados sem as três variáveis `SEREIN_ADSENSE_CLIENT`, `SEREIN_ADSENSE_SLOT` e `SEREIN_CMP_URL` válidas. Quando configurados, aguardam a decisão da CMP Google e ficam fora do leitor. O Android prepara AdMob/UMP nativos: debug usa anúncios de teste; release sem IDs reais mantém anúncios desativados. O HTML e os áudios continuam empacotados e não carregam a URL pública. A publicidade exige rede; o conteúdo continua offline.
+
+Consulte `.env.example`, [guia Android](android/README.md), [kit Google Play](play-store/LEIA-ME.md) e [plano de aquisição](docs/growth-launch.md). O kit inclui 20 cartões promocionais e descrições atualizadas nos cinco idiomas. IDs, contas, aprovação das plataformas, assinatura de upload e screenshots reais Android ainda são necessários para o lançamento monetizado. Nenhuma campanha paga ou postagem externa foi executada; não há garantia de crescimento exponencial.
+
 ## API
 
 - `GET /api/sessions?lang=pt|en|fr|it|es` — sessões publicadas.

@@ -15,6 +15,7 @@ LANGUAGES = ('pt', 'en', 'fr', 'it', 'es')
 NAMES = {'pt': 'Português', 'en': 'English', 'fr': 'Français', 'it': 'Italiano', 'es': 'Español'}
 SOCIAL_LOCALES = {'pt': 'pt_BR', 'en': 'en_US', 'fr': 'fr_FR', 'it': 'it_IT', 'es': 'es_ES'}
 COPY = json.loads((ROOT / 'static/seo-copy.json').read_text())
+TOPICS = json.loads((ROOT / 'static/topic-copy.json').read_text())
 META = {
     'pt': ('Meditação guiada, respiração e relaxamento | Serein',
            'Meditações guiadas gratuitas, exercícios de respiração, histórias para relaxar e sons de fundo. Áudios em português, inglês, francês, italiano e espanhol.',
@@ -63,6 +64,9 @@ def head(lang, title, description, paths, structured):
             f'<meta name="description" content="{escape(description, quote=True)}">',
             '<meta name="robots" content="index,follow,max-image-preview:large">',
             f'<link rel="canonical" href="{escape(canonical, quote=True)}">']
+    token = os.getenv('SEREIN_GOOGLE_SITE_VERIFICATION', '')
+    if re.fullmatch(r'[A-Za-z0-9_-]{10,200}', token):
+        tags.append(f'<meta name="google-site-verification" content="{token}">')
     for locale, path in paths.items():
         tags.append(f'<link rel="alternate" hreflang="{locale}" href="{escape(base + path, quote=True)}">')
     tags.append(f'<link rel="alternate" hreflang="x-default" href="{escape(base + paths["pt"], quote=True)}">')
@@ -151,7 +155,10 @@ def setup_seo(app, connect):
         paths = {locale: home_path(locale) for locale in LANGUAGES}
         links = ''.join(f'<li><a href="{meditation_path(lang, row["slug"])}">{escape(row["title"])}</a>'
                         f'<span>{row["duration"]} min · {escape(row["subtitle"])}</span></li>' for row in rows)
-        directory = f'<section class="section seo-directory"><h2>{META[lang][2]}</h2><ul>{links}</ul>{language_links(paths, lang)}</section>'
+        from growth import COPY as GROWTH_COPY
+        topics = '<nav class="topic-links">' + ''.join(f'<a href="/{lang}/practices/{key}/">{escape(entry[0])}</a>' for key, entry in TOPICS[lang].items()) + '</nav>'
+        android = f'<section class="android-offer"><h2>{GROWTH_COPY[lang]["android"]}</h2><p>{GROWTH_COPY[lang]["androidText"]}</p><a class="secondary" href="/{lang}/android/" data-android-link>{GROWTH_COPY[lang]["androidLink"]}</a></section>'
+        directory = f'<section class="section seo-directory"><h2>{META[lang][2]}</h2>{topics}<ul>{links}</ul>{android}{language_links(paths, lang)}</section>'
         cards = ''.join(f'<article class="card"><div class="card-body"><h3><a href="{meditation_path(lang, row["slug"])}">'
                         f'{escape(row["title"])}</a></h3><p>{escape(row["subtitle"])}</p><span>{row["duration"]} min</span></div></article>' for row in rows)
         markup = (ROOT / 'static/index.html').read_text()
@@ -197,6 +204,7 @@ def setup_seo(app, connect):
 
     @app.get('/<lang>/meditations/<slug>/')
     def meditation_page(lang, slug):
+        from growth import COPY as GROWTH_COPY
         if lang not in LANGUAGES:
             abort(404)
         item = next((row for row in sessions(lang) if row['slug'] == slug), None)
@@ -216,7 +224,45 @@ def setup_seo(app, connect):
         return render_template('meditation.html', lang=lang, item=item, protocol=protocol,
                                home=home_path(lang), labels=META[lang], copy=COPY[lang],
                                seo_head=head(lang, title, description.strip(), paths, structured),
-                               languages=language_links(paths, lang))
+                               languages=language_links(paths, lang),
+                               share_label=GROWTH_COPY[lang]['share'])
+
+    @app.get('/<any(pt,en,fr,it,es):lang>/practices/<topic>/')
+    def topic_page(lang, topic):
+        if topic not in TOPICS[lang]:
+            abort(404)
+        rows = sessions(lang)
+        if topic == 'stories':
+            rows = [item for item in rows if item['protocol'] and json.loads(item['protocol']).get('kind') == 'story']
+        else:
+            rows = [item for item in rows if item['category'] == topic and (not item['protocol'] or json.loads(item['protocol']).get('kind') != 'story')]
+        title, description, intro = TOPICS[lang][topic]
+        paths = {locale: f'/{locale}/practices/{topic}/' for locale in LANGUAGES}
+        structured = {'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,
+            'inLanguage':lang,'url':origin()+paths[lang], 'mainEntity':{'@type':'ItemList','numberOfItems':len(rows),
+            'itemListElement':[{'@type':'ListItem','position':index+1,'name':item['title'],
+            'url':origin()+meditation_path(lang,item['slug'])} for index,item in enumerate(rows)]}}
+        return render_template('collection.html', lang=lang, title=title, description=description, intro=intro,
+            items=rows, topics=TOPICS[lang], home=home_path(lang), footer=COPY[lang]['footer'],
+            languages=language_links(paths,lang), seo_head=head(lang,title+' | Serein',description,paths,structured),android=False)
+
+    @app.get('/<any(pt,en,fr,it,es):lang>/android/')
+    def android_page(lang):
+        from growth import COPY as GROWTH_COPY, settings
+        paths = {locale: f'/{locale}/android/' for locale in LANGUAGES}
+        text = GROWTH_COPY[lang]
+        pending = {'pt':'A ficha no Google Play ainda não está publicada. Você já pode praticar na versão web.',
+            'en':'The Google Play listing is not published yet. You can already practice on the web.',
+            'fr':'La fiche Google Play n’est pas encore publiée. Vous pouvez déjà pratiquer sur le web.',
+            'it':'La scheda Google Play non è ancora pubblicata. Puoi già praticare sul web.',
+            'es':'La ficha de Google Play aún no está publicada. Ya puedes practicar en la web.'}[lang]
+        structured = {'@context':'https://schema.org','@type':'SoftwareApplication','name':'Serein',
+            'applicationCategory':'HealthApplication','operatingSystem':'Android 8.0+', 'inLanguage':list(LANGUAGES),
+            'url':origin()+paths[lang]}
+        return render_template('collection.html',lang=lang,title=text['android'],description=text['androidText'],
+            intro=META[lang][1], items=[],topics=TOPICS[lang], home=home_path(lang), footer=COPY[lang]['footer'],
+            languages=language_links(paths,lang), seo_head=head(lang,text['android'],text['androidText'],paths,structured),
+            android=True,android_copy=text,store_url=settings()['playStoreUrl'],store_pending=pending,start=COPY[lang]['navHome'])
 
     @app.get('/robots.txt')
     def robots():
@@ -227,6 +273,7 @@ def setup_seo(app, connect):
         root = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
         for locale in LANGUAGES:
             paths = [home_path(locale)] + [meditation_path(locale, item['slug']) for item in sessions(locale)]
+            paths += [f'/{locale}/practices/{topic}/' for topic in TOPICS[locale]] + [f'/{locale}/android/']
             for path in paths:
                 SubElement(SubElement(root, 'url'), 'loc').text = origin() + path
         return Response(tostring(root, encoding='utf-8', xml_declaration=True), mimetype='application/xml')

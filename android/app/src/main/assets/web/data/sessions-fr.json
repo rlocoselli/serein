@@ -3,7 +3,7 @@
     "audio_path": "/narration/fr/respirar-01-8401c3f6085a.mp3",
     "category": "breathing",
     "color": "sage",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 5,
     "id": 1,
     "narration": {
@@ -23,7 +23,7 @@
     "audio_path": "/narration/fr/soltar-01-5924f978aad1.mp3",
     "category": "relaxation",
     "color": "peach",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 8,
     "id": 2,
     "narration": {
@@ -43,7 +43,7 @@
     "audio_path": "/narration/fr/sono-01-dfe46bc7be54.mp3",
     "category": "sleep",
     "color": "lavender",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 10,
     "id": 3,
     "narration": {
@@ -63,7 +63,7 @@
     "audio_path": null,
     "category": "breathing",
     "color": "sage",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 5,
     "id": 4,
     "narration": {
@@ -120,7 +120,7 @@
     "audio_path": null,
     "category": "relaxation",
     "color": "peach",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 6,
     "id": 5,
     "narration": {
@@ -213,7 +213,7 @@
     "audio_path": null,
     "category": "focus",
     "color": "lavender",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 5,
     "id": 6,
     "narration": {
@@ -270,7 +270,7 @@
     "audio_path": null,
     "category": "focus",
     "color": "peach",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 3,
     "id": 7,
     "narration": {
@@ -333,7 +333,7 @@
     "audio_path": null,
     "category": "relaxation",
     "color": "sage",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 3,
     "id": 8,
     "narration": {
@@ -396,7 +396,7 @@
     "audio_path": null,
     "category": "focus",
     "color": "sage",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 5,
     "id": 9,
     "narration": {
@@ -459,7 +459,7 @@
     "audio_path": null,
     "category": "relaxation",
     "color": "peach",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 8,
     "id": 10,
     "narration": {
@@ -522,7 +522,7 @@
     "audio_path": null,
     "category": "relaxation",
     "color": "peach",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 6,
     "id": 11,
     "narration": {
@@ -585,7 +585,7 @@
     "audio_path": null,
     "category": "focus",
     "color": "lavender",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 5,
     "id": 12,
     "narration": {
@@ -648,7 +648,7 @@
     "audio_path": null,
     "category": "sleep",
     "color": "lavender",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 8,
     "id": 13,
     "narration": {
@@ -711,7 +711,7 @@
     "audio_path": null,
     "category": "focus",
     "color": "sage",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 5,
     "id": 14,
     "narration": {
@@ -774,7 +774,7 @@
     "audio_path": null,
     "category": "relaxation",
     "color": "sage",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 4,
     "id": 15,
     "narration": {
@@ -844,7 +844,7 @@
     "audio_path": null,
     "category": "relaxation",
     "color": "lavender",
-    "created_at": "2026-11-21 14:58:20",
+    "created_at": "2026-11-25 12:35:20",
     "duration": 4,
     "id": 16,
     "narration": {

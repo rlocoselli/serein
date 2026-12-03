@@ -26,6 +26,7 @@
       <section class="meditation-evidence"><h2>{{ labels[6] }}</h2><p>{{ protocol.safety }}</p><p>{{ protocol.evidence }}</p>{% if protocol.source %}<a href="{{ protocol.source.url }}" rel="noopener noreferrer">{{ labels[7] }}: {{ protocol.source.name }}</a>{% endif %}</section>
       {% endif %}
       <p><a href="{{ home }}#practice-library">{{ labels[4] }}</a></p>
+      <button type="button" class="secondary" data-share-session="{{ item.slug }}">{{ share_label }}</button>
     </article>
     <footer><span>✳ serein.</span><span>{{ copy.footer }}</span></footer>
   </main>
