@@ -57,3 +57,10 @@ test('native TTS mixed with an existing soundscape does not compete for focus',(
  p.element('voice-source').onchange({target:{value:'device'}});
  assert.deepEqual(p.calls.speech,['Breathe.']);assert.equal(p.calls.focus.includes('request'),false);
 });
+
+test('a delayed recorded-audio pause does not release the current native voice focus',()=>{
+ const p=player({script:'Breathe.'},{native:true});
+ p.element('voice-source').onchange({target:{value:'device'}});
+ p.audio.onpause();p.audio.ended=true;p.audio.onended();
+ assert.equal(p.calls.held,true);assert.equal(p.run('voiceActive'),true);
+});

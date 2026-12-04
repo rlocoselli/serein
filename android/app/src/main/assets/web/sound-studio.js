@@ -41,7 +41,7 @@ speak=function(text){if(!playing||!$('voice-toggle').checked)return;if(audioPref
 setVoice=function(){if(!$('voice-toggle').checked||!current)return;if(audioPrefs.source==='recorded'){playRecording();return}speak(current.protocol?current.protocol.steps[Math.max(activeStep,0)].text:current.script)};
 function fadeVolume(target){cancelAnimationFrame(volumeFrame);const from=bg.volume,start=performance.now();const tick=now=>{const fraction=Math.min(1,(now-start)/550);bg.volume=Math.max(0,Math.min(.5,from+(target-from)*fraction));if(fraction<1)volumeFrame=requestAnimationFrame(tick)};volumeFrame=requestAnimationFrame(tick)}
 duckSound=function(duck){fadeVolume(audioPrefs.soundVolume*(duck&&audioPrefs.duck ? .28 : 1))};
-narration.onplay=()=>{voiceActive=true;duckSound(true)};narration.onpause=()=>{if(narration.paused)finishSpeech()};narration.onended=()=>{if(narration.ended)finishSpeech()};
+narration.onplay=()=>{voiceActive=true;duckSound(true)};narration.onpause=()=>{if(audioPrefs.source==='recorded'&&narration.paused)finishSpeech()};narration.onended=()=>{if(audioPrefs.source==='recorded'&&narration.ended)finishSpeech()};
 const beforeStudioReset=resetAudio;resetAudio=function(){stopNarration();cancelAnimationFrame(volumeFrame);soundRequest++;previewKey=null;beforeStudioReset();renderSounds()};
 const beforeStudioOpen=openPlayer;openPlayer=function(x){beforeStudioOpen(x);soundKey=audioPrefs.soundKey;$('sound-choice').value=soundKey;updateAudioControls();refreshVoices()};
 function soundTitle(track){return track.key?t(track.key):track.title}
