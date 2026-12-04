@@ -1,0 +1,3 @@
+<en-US>
+Fixed audio unexpectedly pausing when a meditation or soundscape starts on Android. Improved coordination between recorded narration, background sounds and the optional device voice.
+</en-US>

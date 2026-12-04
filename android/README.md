@@ -1,4 +1,4 @@
-# Serein Android 1.3.0 — HTML incluído no aplicativo
+# Serein Android 1.3.1 — HTML incluído no aplicativo
 
 Abra esta pasta no Android Studio. Requisitos: JDK 17, Android SDK 36 e Gradle 8.13 (wrapper com SHA256 incluído), plugin Android 8.13.2. O catálogo de 16 sessões nos cinco idiomas, 365 MP3 Kokoro, vídeos e sons permanece em `app/src/main/assets/web`.
 
@@ -13,7 +13,7 @@ python3 scripts/build_apk.py
 python3 scripts/build_apk.py --bundle
 ```
 
-Os scripts exportam o conteúdo do banco selecionado por `SEREIN_DB`, depois compilam o projeto Gradle real. Saídas: `dist/serein-1.3.0-debug.apk` e `dist/serein-1.3.0-release.aab`. A chave debug persistida em `.local-signing/serein-debug.jks` é reutilizada e fica fora do Git. Em uma cópia limpa aberta no Android Studio, o Gradle usa a chave debug padrão se essa chave persistida não existir. Sem chave de upload configurada, o AAB é **sem assinatura e não pode ser enviado à loja**.
+Os scripts exportam o conteúdo do banco selecionado por `SEREIN_DB`, depois compilam o projeto Gradle real. Saídas: `dist/serein-1.3.1-debug.apk` e `dist/serein-1.3.1-release.aab`. A chave debug persistida em `.local-signing/serein-debug.jks` é reutilizada e fica fora do Git. Em uma cópia limpa aberta no Android Studio, o Gradle usa a chave debug padrão se essa chave persistida não existir. Sem chave de upload configurada, o AAB é **sem assinatura e não pode ser enviado à loja**.
 
 Alternativa no Android Studio: exportar os assets com `python3 scripts/export_android_assets.py`, sincronizar Gradle, executar `assembleDebug` ou `bundleRelease`.
 
@@ -37,3 +37,7 @@ Para gerar um AAB assinado com uma chave própria, fornecer por ambiente protegi
 A política nos cinco idiomas fica em `/privacy.html` dentro do app e, após deploy, em `https://serein.audeladedonnees.fr/privacy/`. O Android não envia os contadores de uso web nem textos das meditações para analytics. O compartilhamento abre a folha nativa somente após o usuário tocar no botão.
 
 Ainda testar em aparelho Android: áudio nos cinco idiomas, retomada e pausa, Voltar, splash, rotação, vibração, modo avião, anúncios de teste e opções de privacidade com uma conta UMP configurada. Não há emulador instalado neste ambiente. Capturas web ou peças promocionais não substituem screenshots Android para o Google Play.
+
+## Correção de áudio 1.3.1 (código 5)
+
+O WebView passa a ser o único responsável pelo foco dos áudios HTML (narração Kokoro e sons de fundo). O foco nativo é pedido somente pela voz opcional do aparelho quando não há som HTML em reprodução; ele é liberado antes de iniciar um arquivo de áudio. Retornos antigos de perda de foco são ignorados após essa transferência. A pausa ao sair do aplicativo continua ativa. A correção precisa de uma atualização Android; atualizar o site não altera o HTML incluído em um APK já instalado.

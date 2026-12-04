@@ -1,12 +1,14 @@
 """Build the Gradle Android project, including native advertising dependencies."""
 import argparse
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = re.search(r"versionName\s+'([^']+)'", (ROOT/'android/app/build.gradle').read_text()).group(1)
 parser = argparse.ArgumentParser()
 parser.add_argument('--output')
 parser.add_argument('--bundle', action='store_true', help='Build a release AAB; signing uses SEREIN_UPLOAD_* variables')
@@ -25,7 +27,7 @@ if not args.bundle and not key.exists():
 task = ':app:bundleRelease' if args.bundle else ':app:assembleDebug'
 subprocess.run(['bash', str(ROOT/'android/gradlew'), '-p', str(ROOT/'android'), '--no-daemon', task], env=env, check=True)
 source = ROOT/('android/app/build/outputs/bundle/release/app-release.aab' if args.bundle else 'android/app/build/outputs/apk/debug/app-debug.apk')
-target = ROOT/(args.output or ('dist/serein-1.3.0-release.aab' if args.bundle else 'dist/serein-1.3.0-debug.apk'))
+target = ROOT/(args.output or (f'dist/serein-{VERSION}-release.aab' if args.bundle else f'dist/serein-{VERSION}-debug.apk'))
 target.parent.mkdir(parents=True,exist_ok=True)
 shutil.copy2(source,target)
 print('Android artifact:',target,'bytes:',target.stat().st_size)

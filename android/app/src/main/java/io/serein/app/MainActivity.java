@@ -24,6 +24,7 @@ public final class MainActivity extends Activity {
     private volatile boolean foreground = true;
     private AudioManager audio;
     private AudioFocusRequest focus;
+    private long speechFocusGeneration;
     private AdsController ads;
     private long lastPulse = 0;
     private volatile String chosenVoiceId="";
@@ -33,9 +34,6 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         vibrator = (Vibrator)getSystemService(VIBRATOR_SERVICE);
         audio = (AudioManager)getSystemService(AUDIO_SERVICE);
-        focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-            .setOnAudioFocusChangeListener(change -> { if (change < 0) pausePlayback(); }).build();
         tts = new TextToSpeech(this, status -> { voiceReady = status == TextToSpeech.SUCCESS; });
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
             public void onStart(String id) {}
@@ -120,6 +118,33 @@ public final class MainActivity extends Activity {
     private static WebResourceResponse error(int code) {
         return new WebResourceResponse("text/plain","UTF-8",code,"Blocked",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));
     }
+    // WebView manages focus for HTML audio/video. Only standalone native TTS
+    // requests focus here; otherwise the WebView can interrupt our own request.
+    private synchronized boolean requestSpeechFocus() {
+        if (!foreground) return false;
+        if (focus != null) return true;
+        final long generation = ++speechFocusGeneration;
+        focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            .setOnAudioFocusChangeListener(change -> {
+                if (change >= 0) return;
+                synchronized (MainActivity.this) {
+                    if (generation != speechFocusGeneration || focus == null) return;
+                    releaseSpeechFocus();
+                }
+                pausePlayback();
+            }).build();
+        if (audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return true;
+        focus = null;
+        ++speechFocusGeneration;
+        return false;
+    }
+    private synchronized void releaseSpeechFocus() {
+        AudioFocusRequest previous = focus;
+        focus = null;
+        ++speechFocusGeneration; // Ignore callbacks queued before transfer to WebView.
+        if (previous != null) audio.abandonAudioFocusRequest(previous);
+    }
     private void pausePlayback() {
         if(tts!=null) tts.stop();
         if(vibrator!=null) vibrator.cancel();
@@ -145,9 +170,9 @@ public final class MainActivity extends Activity {
             vibrator.vibrate(VibrationEffect.createOneShot(35,vibrator.hasAmplitudeControl()?35:VibrationEffect.DEFAULT_AMPLITUDE));
         }
         @JavascriptInterface public void cancelVibration() { if(vibrator!=null)vibrator.cancel(); }
-        @JavascriptInterface public boolean requestAudioFocus() { return audio.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED; }
+        @JavascriptInterface public boolean requestAudioFocus() { return requestSpeechFocus(); }
         @JavascriptInterface public void stopSpeech() { if(tts!=null)tts.stop(); }
-        @JavascriptInterface public void releaseAudioFocus() { audio.abandonAudioFocusRequest(focus); }
+        @JavascriptInterface public void releaseAudioFocus() { releaseSpeechFocus(); }
         @JavascriptInterface public String getVoices(String lang) {
             JSONArray result=new JSONArray();
             if(!voiceReady || !validLanguage(lang))return result.toString();
@@ -180,7 +205,7 @@ public final class MainActivity extends Activity {
         Collections.sort(result,(a,b)->a.getQuality()!=b.getQuality()?Integer.compare(b.getQuality(),a.getQuality()):a.getName().compareTo(b.getName()));return result;
     }
     private void speechEvent(String id,String event){runOnUiThread(()->{if(web!=null && foreground)web.evaluateJavascript("window.sereinSpeechEvent && window.sereinSpeechEvent("+JSONObject.quote(id)+","+JSONObject.quote(event)+")",null);});}
-    @Override protected void onPause() { foreground=false;pausePlayback();audio.abandonAudioFocusRequest(focus);if(ads!=null)ads.pause();super.onPause(); }
+    @Override protected void onPause() { foreground=false;pausePlayback();releaseSpeechFocus();if(ads!=null)ads.pause();super.onPause(); }
     @Override protected void onResume() { super.onResume();foreground=true;if(ads!=null)ads.resume(); }
     @Override protected void onDestroy() { if(ads!=null)ads.destroy();if(tts!=null){tts.stop();tts.shutdown();}if(vibrator!=null)vibrator.cancel();if(web!=null){web.removeJavascriptInterface("SereinNative");web.destroy();}super.onDestroy(); }
     @Override public void onBackPressed() { web.evaluateJavascript("window.sereinBack ? window.sereinBack() : false", result -> { if(!"true".equals(result))finish(); }); }
