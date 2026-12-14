@@ -138,5 +138,33 @@
     "published": 1,
     "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528",
     "title": "Beethoven · Ode to Joy"
+  },
+  {
+    "attribution": "Original stereo synthesis for Serein; CC0 1.0.",
+    "audio_path": "/audio/wind.wav",
+    "category": "nature",
+    "composer": "Serein",
+    "id": -11,
+    "key": "wind",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "performer": "Serein · original stereo synthesis",
+    "published": 1,
+    "source_url": "scripts/generate_soundscapes.py",
+    "title": "Vento suave"
+  },
+  {
+    "attribution": "Original stereo synthesis for Serein; CC0 1.0.",
+    "audio_path": "/audio/waterfall.wav",
+    "category": "nature",
+    "composer": "Serein",
+    "id": -12,
+    "key": "waterfall",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "performer": "Serein · original stereo synthesis",
+    "published": 1,
+    "source_url": "scripts/generate_soundscapes.py",
+    "title": "Cascata distante"
   }
 ]

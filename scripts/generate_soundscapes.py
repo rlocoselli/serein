@@ -36,7 +36,7 @@ def save(key,a):
  return {'key':key,'seconds':SECONDS,'rms':float(np.sqrt(np.mean(a*a))),'peak':float(np.max(np.abs(a))),'seam_delta':float(np.max(np.abs(a[-1]-a[0])))}
 
 metrics=[]
-for key in ['ocean','rain','forest','stream','fireplace','night','brown','piano','pad']:
+for key in ['ocean','rain','forest','stream','fireplace','night','brown','piano','pad','wind','waterfall']:
  channels=[]
  for channel in range(2):
   phase=channel*.24
@@ -55,6 +55,8 @@ for key in ['ocean','rain','forest','stream','fireplace','night','brown','piano'
    for at in np.arange(1,32,4):
     for off in [0,.18,.36]:event(a,at+off,2300+channel*40,.1,.018)
   elif key=='brown':a=noise(1,28,1800)
+  elif key=='wind':a=noise(.8,65,1900)*(.7+.15*np.sin(2*np.pi*t/16+phase))
+  elif key=='waterfall':a=noise(.35,120,4200)*(.8+.04*np.sin(2*np.pi*t/8+phase))
   elif key=='piano':
    a=np.zeros(N)
    for at,chord in zip([0,8,16,24],[[48,55,59,64,67],[45,52,55,60,64],[41,48,52,57,60],[43,50,57,62,67]]):
@@ -74,10 +76,10 @@ a=np.zeros(N);notes=[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62,64,64,65,67,67
 for at,midi in enumerate(notes):
  freq=440*2**((midi-69)/12);event(a,at+.15,freq,4,.18,decay=1.6);event(a,at+.15,freq*2,3,.025,decay=1)
 metrics.append(save('beethoven-joy',reverb(stereo(a,np.roll(a,int(.012*RATE))))))
-titles={'ocean':'Mar suave','rain':'Chuva leve','forest':'Floresta ao amanhecer','stream':'Riacho tranquilo','fireplace':'Lareira acolhedora','night':'Noite no jardim','brown':'Ruído marrom','piano':'Piano suave','pad':'Atmosfera serena','classical':'Beethoven · Ode to Joy'}
+titles={'ocean':'Mar suave','rain':'Chuva leve','forest':'Floresta ao amanhecer','stream':'Riacho tranquilo','fireplace':'Lareira acolhedora','night':'Noite no jardim','brown':'Ruído marrom','piano':'Piano suave','pad':'Atmosfera serena','classical':'Beethoven · Ode to Joy','wind':'Vento suave','waterfall':'Cascata distante'}
 metadata=[]
 for i,(key,title) in enumerate(titles.items()):
  classical=key=='classical';metadata.append({'id':-(i+1),'key':key,'title':title,'category':'music' if key in ['piano','pad','classical'] else ('noise' if key=='brown' else 'nature'),'audio_path':'/audio/'+('beethoven-joy' if classical else key)+'.wav','composer':'Ludwig van Beethoven' if classical else 'Serein','performer':'Serein · original stereo synthesis','license':'CC0 1.0 (recording); public-domain composition' if classical else 'CC0 1.0','license_url':'https://creativecommons.org/publicdomain/zero/1.0/','source_url':'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528' if classical else 'scripts/generate_soundscapes.py','attribution':'Original stereo synthesis for Serein; CC0 1.0.'+(' Beethoven, Ode to Joy theme; original synthetic keyboard arrangement, score context: Mutopia #528.' if classical else ''),'published':1})
 (OUT/'credits.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
 (OUT/'audio-validation.json').write_text(json.dumps(metrics,indent=2)+'\n')
-print('Generated 10 stereo loops: 32 seconds each, normalized with matched seams.')
+print('Generated 12 stereo loops: 32 seconds each, normalized with matched seams.')

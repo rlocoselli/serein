@@ -45,7 +45,7 @@ narration.onplay=()=>{voiceActive=true;duckSound(true)};narration.onpause=()=>{i
 const beforeStudioReset=resetAudio;resetAudio=function(){stopNarration();cancelAnimationFrame(volumeFrame);soundRequest++;previewKey=null;beforeStudioReset();renderSounds()};
 const beforeStudioOpen=openPlayer;openPlayer=function(x){beforeStudioOpen(x);soundKey=audioPrefs.soundKey;$('sound-choice').value=soundKey;updateAudioControls();refreshVoices()};
 function soundTitle(track){return track.key?t(track.key):track.title}
-const SOUND_ICONS={ocean:'≋',rain:'☂',forest:'♧',stream:'≈',fireplace:'♨',night:'☾',brown:'〰',piano:'♬',pad:'✧',classical:'♫'};
+const SOUND_ICONS={ocean:'≋',rain:'☂',forest:'♧',stream:'≈',fireplace:'♨',night:'☾',brown:'〰',piano:'♬',pad:'✧',classical:'♫',wind:'↝',waterfall:'≈'};
 renderSounds=function(){const valid=music.some(x=>(x.key||String(x.id))===soundKey);if(music.length&&!valid)soundKey=music[0].key||String(music[0].id);
  $('sound-choice').innerHTML=music.map(x=>`<option value="${esc(x.key||String(x.id))}">${esc(soundTitle(x))}</option>`).join('');$('sound-choice').value=soundKey;
  const tracks=music.filter(x=>soundFamily==='all'||x.category===soundFamily||(!x.category&&soundFamily==='music'));

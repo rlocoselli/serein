@@ -63,6 +63,20 @@
     "seam_delta": 0.0
   },
   {
+    "key": "wind",
+    "seconds": 32,
+    "rms": 0.08998741177641356,
+    "peak": 0.45978235375852705,
+    "seam_delta": 0.0
+  },
+  {
+    "key": "waterfall",
+    "seconds": 32,
+    "rms": 0.08998181544159117,
+    "peak": 0.46541494304384423,
+    "seam_delta": 0.0
+  },
+  {
     "key": "beethoven-joy",
     "seconds": 32,
     "rms": 0.0899995805440213,

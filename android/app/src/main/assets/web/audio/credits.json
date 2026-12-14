@@ -138,5 +138,33 @@
     "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528",
     "attribution": "Original stereo synthesis for Serein; CC0 1.0. Beethoven, Ode to Joy theme; original synthetic keyboard arrangement, score context: Mutopia #528.",
     "published": 1
+  },
+  {
+    "id": -11,
+    "key": "wind",
+    "title": "Vento suave",
+    "category": "nature",
+    "audio_path": "/audio/wind.wav",
+    "composer": "Serein",
+    "performer": "Serein · original stereo synthesis",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_url": "scripts/generate_soundscapes.py",
+    "attribution": "Original stereo synthesis for Serein; CC0 1.0.",
+    "published": 1
+  },
+  {
+    "id": -12,
+    "key": "waterfall",
+    "title": "Cascata distante",
+    "category": "nature",
+    "audio_path": "/audio/waterfall.wav",
+    "composer": "Serein",
+    "performer": "Serein · original stereo synthesis",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_url": "scripts/generate_soundscapes.py",
+    "attribution": "Original stereo synthesis for Serein; CC0 1.0.",
+    "published": 1
   }
 ]
